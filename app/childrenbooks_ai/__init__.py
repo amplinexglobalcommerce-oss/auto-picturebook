@@ -1,0 +1,2 @@
+"""ChildrenBooks automation package."""
+

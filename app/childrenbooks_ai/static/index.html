@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ChildrenBooks Console</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">CB</div>
+          <div>
+            <h1>ChildrenBooks</h1>
+            <p>本地 AI 绘本控制台</p>
+          </div>
+        </div>
+        <nav class="nav">
+          <button class="nav-item active" data-tab="dashboard">仪表盘</button>
+          <button class="nav-item" data-tab="planner">Idea Planner</button>
+          <button class="nav-item" data-tab="calendar">日历记事本</button>
+          <button class="nav-item" data-tab="tasks">任务列表</button>
+          <button class="nav-item" data-tab="settings">设置</button>
+        </nav>
+        <div class="sidebar-foot">
+          <button id="seed-demo-btn" class="secondary-btn">生成演示计划</button>
+          <button id="run-worker-btn" class="primary-btn">立即刷新状态</button>
+        </div>
+      </aside>
+
+      <main class="content">
+        <section class="tab-panel active" id="dashboard-panel">
+          <div class="hero">
+            <div>
+              <p class="eyebrow">ChildrenBooks 自动定时 AI 绘本上架程序</p>
+              <h2>从 idea 到排期，再到异步成书结果，都集中在一个本地控制台中。</h2>
+            </div>
+            <div class="hero-status" id="worker-status">后台状态：等待刷新</div>
+          </div>
+          <div class="metric-grid" id="metric-grid"></div>
+          <div class="two-column">
+            <section class="card">
+              <div class="card-head"><h3>题材分布</h3></div>
+              <div id="theme-breakdown" class="tag-cloud"></div>
+            </section>
+            <section class="card">
+              <div class="card-head"><h3>插画风格分布</h3></div>
+              <div id="style-breakdown" class="tag-cloud"></div>
+            </section>
+          </div>
+          <section class="card">
+            <div class="card-head"><h3>最近任务</h3></div>
+            <div id="recent-task-list" class="stack-list"></div>
+          </section>
+        </section>
+
+        <section class="tab-panel" id="planner-panel">
+          <section class="card planner-brief-card">
+            <div class="card-head">
+              <div>
+                <h3>第一步：填写发布计划参数</h3>
+                <p class="hint no-margin">这里只填写发布计划，不填写故事定制字段。确认后，AI 会收到汇总信息并开始协助策划。</p>
+              </div>
+              <div class="button-row">
+                <button id="confirm-brief-btn" class="primary-btn">确认并发送给 AI</button>
+              </div>
+            </div>
+            <div class="planner-brief-grid">
+              <label>计划名称<input id="series-name" placeholder="例如：公主成长故事系列" /></label>
+              <label>题材主题<input id="series-theme" placeholder="例如：公主冒险" /></label>
+              <label>总册数<input id="series-count" type="number" min="1" max="20" value="8" /></label>
+              <label>起始日期<input id="series-start-date" type="date" /></label>
+              <label>发布时间<input id="series-publish-time" type="time" value="09:00" /></label>
+              <label>间隔天数<input id="series-interval-days" type="number" min="1" max="30" value="3" /></label>
+              <label>ageRange
+                <select id="series-age-range">
+                  <option value="0-3">0-3 years (~50 words per page)</option>
+                  <option value="4-7" selected>4-7 years (~150 words per page)</option>
+                  <option value="8-12">8-12 years (~250 words per page)</option>
+                </select>
+              </label>
+              <label>tone
+                <select id="series-tone">
+                  <option value="playful_funny">Playful &amp; Funny</option>
+                  <option value="fantasy_magic" selected>Fantasy &amp; Magic</option>
+                  <option value="animal">Animal</option>
+                  <option value="heartwarming">Heartwarming</option>
+                  <option value="sci_fi">Sci-Fi</option>
+                  <option value="daily_life_basics">Daily Life Basics</option>
+                  <option value="adventurous">Adventurous</option>
+                  <option value="educational">Educational</option>
+                </select>
+              </label>
+              <label>pageCount
+                <select id="series-page-count">
+                  <option value="1">1 Pages</option>
+                  <option value="2">2 Pages</option>
+                  <option value="3">3 Pages</option>
+                  <option value="4">4 Pages</option>
+                  <option value="5">5 Pages</option>
+                  <option value="6">6 Pages</option>
+                  <option value="7">7 Pages</option>
+                  <option value="8" selected>8 Pages</option>
+                  <option value="9">9 Pages</option>
+                  <option value="10">10 Pages</option>
+                  <option value="11">11 Pages</option>
+                  <option value="12">12 Pages</option>
+                  <option value="13">13 Pages</option>
+                  <option value="14">14 Pages</option>
+                  <option value="15">15 Pages</option>
+                </select>
+              </label>
+              <label>style
+                <select id="series-style">
+                  <option value="watercolor" selected>Watercolor</option>
+                  <option value="oil_painting">Oil Painting</option>
+                  <option value="3d">3D</option>
+                  <option value="comic_style">Comic Style</option>
+                  <option value="crayon">Crayon</option>
+                  <option value="colored_pencil">Colored Pencil</option>
+                  <option value="paper_cut">Paper-Cut</option>
+                </select>
+              </label>
+              <label>language
+                <select id="series-language">
+                  <option value="english">English</option>
+                  <option value="spanish">Spanish</option>
+                  <option value="french">French</option>
+                  <option value="german">German</option>
+                  <option value="chinese" selected>Chinese</option>
+                  <option value="japanese">Japanese</option>
+                  <option value="korean">Korean</option>
+                  <option value="russian">Russian</option>
+                  <option value="portuguese">Portuguese</option>
+                  <option value="italian">Italian</option>
+                </select>
+              </label>
+            </div>
+            <label class="wide-field">系列描述<textarea id="series-description" rows="2" placeholder="例如：八册公主主题成长绘本，每册围绕一种成长品质。"></textarea></label>
+          </section>
+
+          <section class="planner-status-bar card">
+            <div class="planner-status-main">
+              <span class="badge badge-pending" id="planner-status-badge">空闲</span>
+              <strong id="planner-status-text">等待你确认发布计划参数。</strong>
+            </div>
+            <div class="planner-status-tail">
+              <span id="planner-context-meta">上下文：0 条</span>
+              <span id="planner-status-time">--:--:--</span>
+              <button id="clear-chat-btn" class="secondary-btn">清空对话</button>
+            </div>
+          </section>
+
+          <div class="planner-layout">
+            <section class="card planner-chat-card">
+              <div class="card-head">
+                <div>
+                  <h3>第二步：与 AI 逐步完善绘本内容方案</h3>
+                  <p class="hint no-margin">AI 会引导你补齐 ChildrenBooks API 需要的字段，包括年龄段、语言、风格、tone、页数和 storyIdea。</p>
+                </div>
+                <button id="toggle-history-btn" class="secondary-btn">收起历史</button>
+              </div>
+
+              <div class="api-fields-inline">
+                <strong>ChildrenBooks API 需要的软件输入字段：</strong>
+                <span class="tag">storyIdea</span>
+                <span class="tag">ageRange</span>
+                <span class="tag">style</span>
+                <span class="tag">pageCount</span>
+                <span class="tag">tone</span>
+                <span class="tag">language</span>
+              </div>
+
+              <div id="chat-list" class="chat-list chat-scroll"></div>
+
+              <div class="chat-composer">
+                <textarea id="chat-input" rows="4" placeholder="继续描述故事方向，或回答 AI 提出的字段补充问题。"></textarea>
+                <div class="button-row">
+                  <button id="chat-send-btn" class="primary-btn">发送</button>
+                </div>
+              </div>
+            </section>
+
+            <section class="card planner-plan-card">
+              <div class="card-head">
+                <div>
+                  <h3>第三步：生成并确认最终计划</h3>
+                  <p class="hint no-margin">当你觉得信息补齐后，点击“开始生成计划”。确认无误后，再点击“导出到任务列表”。</p>
+                </div>
+                <div class="button-row">
+                  <button id="preview-plan-btn" class="secondary-btn">开始生成计划</button>
+                  <button id="create-series-btn" class="primary-btn">导出到任务列表</button>
+                </div>
+              </div>
+
+              <div class="api-fields-card">
+                <div class="subtle-title">最终生成的每一册都会完整展示这些 API 字段：</div>
+                <div class="api-fields-inline">
+                  <span class="tag">storyIdea</span>
+                  <span class="tag">ageRange</span>
+                  <span class="tag">style</span>
+                  <span class="tag">pageCount</span>
+                  <span class="tag">tone</span>
+                  <span class="tag">language</span>
+                </div>
+              </div>
+
+              <div id="plan-preview" class="plan-preview plan-scroll"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="calendar-panel">
+          <div class="calendar-toolbar">
+            <div class="calendar-jump">
+              <button id="calendar-today" class="secondary-btn">今天</button>
+              <input id="calendar-jump-date" type="date" />
+              <button id="calendar-jump-btn" class="secondary-btn">跳转</button>
+            </div>
+            <div class="calendar-month-nav">
+              <button id="calendar-prev" class="secondary-btn">上个月</button>
+              <h3 id="calendar-title"></h3>
+              <button id="calendar-next" class="secondary-btn">下个月</button>
+            </div>
+          </div>
+          <div class="calendar-grid" id="calendar-grid"></div>
+          <div class="two-column">
+            <section class="card">
+              <div class="card-head"><h3>当天安排</h3></div>
+              <div id="selected-date-title" class="subtle-title"></div>
+              <div id="calendar-day-list" class="stack-list"></div>
+            </section>
+            <section class="card">
+              <div class="card-head"><h3>改期</h3></div>
+              <p class="hint no-margin">点击任意任务后，可以在这里修改发布日期。界面只区分“已发布”和“待发布”。</p>
+              <div id="calendar-task-detail" class="detail-panel">先在日历中点击一个任务。</div>
+              <div class="form-grid compact-grid">
+                <label>新日期<input id="calendar-reschedule-date" type="date" /></label>
+                <label>新时间<input id="calendar-reschedule-time" type="time" value="09:00" /></label>
+              </div>
+              <div class="button-row">
+                <button id="calendar-reschedule-btn" class="primary-btn">保存改期</button>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="tasks-panel">
+          <section class="card">
+            <div class="card-head card-head-wrap">
+              <h3>全部发布任务</h3>
+              <div class="button-row">
+                <button id="clear-pending-btn" class="secondary-btn">清空全部任务</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>系列</th>
+                    <th>标题</th>
+                    <th>状态</th>
+                    <th>发布时间</th>
+                    <th>进度</th>
+                    <th>操作</th>
+                  </tr>
+                </thead>
+                <tbody id="task-table-body"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section class="tab-panel" id="settings-panel">
+          <section class="card">
+            <div class="card-head"><h3>API 与默认设置</h3></div>
+            <div class="form-grid">
+              <label>ChildrenBooks API Key<input id="childrenbooks-api-key" placeholder="cbk_live_xxx" /></label>
+              <label>GLM API Key<input id="glm-api-key" placeholder="glm_xxx" /></label>
+              <label>ChildrenBooks 模式
+                <select id="childrenbooks-mode">
+                  <option value="mock">mock</option>
+                  <option value="live">live</option>
+                </select>
+              </label>
+              <label>GLM Provider
+                <select id="glm-provider">
+                  <option value="mock">mock</option>
+                  <option value="glm-5.1">glm-5.1</option>
+                </select>
+              </label>
+              <label>GLM Model<input id="glm-model" value="glm-5.1" /></label>
+              <label>默认年龄段
+                <select id="default-age-range">
+                  <option value="0-3">0-3</option>
+                  <option value="4-7" selected>4-7</option>
+                  <option value="8-12">8-12</option>
+                </select>
+              </label>
+              <label>默认语言
+                <select id="default-language">
+                  <option value="chinese" selected>chinese</option>
+                  <option value="english">english</option>
+                  <option value="japanese">japanese</option>
+                  <option value="korean">korean</option>
+                </select>
+              </label>
+              <label>默认风格<input id="default-style" value="watercolor" /></label>
+              <label>默认页数<input id="default-page-count" type="number" min="5" max="15" value="8" /></label>
+              <label>默认 Tone<input id="default-tone" value="heartwarming" /></label>
+              <label>轮询间隔（秒）<input id="poll-interval-seconds" type="number" min="5" max="60" value="8" /></label>
+            </div>
+            <div class="button-row">
+              <button id="save-settings-btn" class="primary-btn">保存设置</button>
+            </div>
+            <div class="hint">浏览器会把 API Key 存在 <code>localStorage</code> 里，方便下次自动填充。</div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal hidden" id="task-modal">
+      <div class="modal-backdrop" data-close-modal="task-modal"></div>
+      <div class="modal-dialog">
+        <div class="modal-head">
+          <h3>任务详情</h3>
+          <button class="icon-btn" data-close-modal="task-modal">关闭</button>
+        </div>
+        <div id="task-modal-body" class="detail-panel"></div>
+      </div>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

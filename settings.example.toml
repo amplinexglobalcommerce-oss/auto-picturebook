@@ -1,0 +1,32 @@
+[project]
+name = "ChildrenBooks"
+brand = "Sunny Story Studio"
+language = "zh-CN"
+timezone = "Asia/Shanghai"
+
+[storage]
+books_dir = "data/books"
+published_dir = "data/published"
+logs_dir = "data/logs"
+
+[schedule]
+run_times = ["09:00", "15:30", "20:00"]
+poll_interval_seconds = 20
+
+[content]
+age_range = "4-7"
+page_count = 8
+themes = ["友谊", "勇气", "想象力", "习惯养成", "自然探索"]
+tones = ["温暖", "治愈", "有趣"]
+title_prefix = "ChildrenBooks"
+
+[publisher]
+mode = "dry-run"
+platform = "local-demo"
+shop_name = "childrenbooks-demo"
+
+[ai]
+provider = "mock"
+model = "storybook-v1"
+api_key = ""
+

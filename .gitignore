@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+
+.venv/
+venv/
+
+settings.toml
+
+data/*.db
+data/logs/
+data/books/
+data/published/
+
+.DS_Store
+Thumbs.db
